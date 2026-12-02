@@ -5,13 +5,12 @@ import { services } from '../data/siteData'
 import { PageHero, FormField } from '../components/common/PageSections'
 import './RequestQuote.css'
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000'
+const FORMSPREE_URL = 'https://formspree.io/f/mwlogdqb'
 
 export default function RequestQuote() {
   const [submitted, setSubmitted] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
-  const [reference, setReference] = useState(null)
 
   async function handleSubmit(e) {
     e.preventDefault()
@@ -20,15 +19,19 @@ export default function RequestQuote() {
     setError('')
 
     const form = e.currentTarget
-    const formData = new FormData(form)
+    const data = Object.fromEntries(new FormData(form).entries())
 
-    const data = Object.fromEntries(formData.entries())
+    if (data.website) {
+      setLoading(false)
+      return
+    }
 
     try {
-      const response = await fetch(`${API_URL}/api/enquiries/quote`, {
+      const response = await fetch(FORMSPREE_URL, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          Accept: 'application/json',
         },
         body: JSON.stringify(data),
       })
@@ -36,10 +39,12 @@ export default function RequestQuote() {
       const result = await response.json()
 
       if (!response.ok) {
-        throw new Error(result.message || 'Unable to submit your request.')
+        throw new Error(
+          result.errors?.map((item) => item.message).join(', ') ||
+          'Unable to submit your request. Please try again.'
+        )
       }
 
-      setReference(result.reference)
       setSubmitted(true)
       form.reset()
     } catch (err) {
@@ -66,16 +71,14 @@ export default function RequestQuote() {
                 <h2>Quotation Request Received!</h2>
                 <p>
                   Thank you for contacting TTN Trading and Projects.
-                  Your request has been saved successfully.
+                  Your quotation request has been submitted successfully.
+                  Our team will review your enquiry.
                 </p>
-                <p>
-                  Reference number: <strong>#{reference}</strong>
-                </p>
+
                 <button
                   className="button button--primary"
                   onClick={() => {
                     setSubmitted(false)
-                    setReference(null)
                     setError('')
                   }}
                 >
@@ -85,6 +88,7 @@ export default function RequestQuote() {
             ) : (
               <>
                 <h2>Quotation Request Form</h2>
+
                 <p className="quote-hint">
                   Please provide as much information as possible.
                 </p>
@@ -96,19 +100,17 @@ export default function RequestQuote() {
                 )}
 
                 <form onSubmit={handleSubmit} className="quote-form">
+                  <div className="honeypot-field" aria-hidden="true">
+                    <label htmlFor="quote-website">Leave this field empty</label>
+                    <input
+                      id="quote-website"
+                      type="text"
+                      name="website"
+                      tabIndex="-1"
+                      autoComplete="off"
+                    />
+                  </div>
 
-                <div className="honeypot-field" aria-hidden="true">
-                  <label htmlFor="quote-website">Leave this field empty</label>
-                  <input
-                    id="quote-website"
-                    type="text"
-                    name="website"
-                    tabIndex="-1"
-                    autoComplete="off"
-                  />
-                </div>
-
-                {/* Keep all your existing form fields below */}
                   <FormField label="Full Name" name="name" required />
 
                   <FormField

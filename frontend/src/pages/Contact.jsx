@@ -8,7 +8,7 @@ import {
 } from '../components/common/PageSections'
 import './Contact.css'
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000'
+const FORMSPREE_URL = 'https://formspree.io/f/xbgonvka'
 
 const emails = [
   'raphepelat@gmail.com',
@@ -31,11 +31,17 @@ export default function Contact() {
     const form = e.currentTarget
     const data = Object.fromEntries(new FormData(form).entries())
 
+    if (data.website) {
+      setLoading(false)
+      return
+    }
+
     try {
-      const response = await fetch(`${API_URL}/api/enquiries/contact`, {
+      const response = await fetch(FORMSPREE_URL, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          Accept: 'application/json',
         },
         body: JSON.stringify(data),
       })
@@ -43,7 +49,10 @@ export default function Contact() {
       const result = await response.json()
 
       if (!response.ok) {
-        throw new Error(result.message || 'Unable to send your enquiry.')
+        throw new Error(
+          result.errors?.map((item) => item.message).join(', ') ||
+          'Unable to send your enquiry. Please try again.'
+        )
       }
 
       setSuccess(true)
@@ -97,7 +106,7 @@ export default function Contact() {
 
             {success && (
               <div className="form-feedback form-feedback--success" role="status">
-                Your enquiry has been received successfully. Thank you!
+                Your enquiry has been sent successfully. Thank you for contacting TTN Trading and Projects!
               </div>
             )}
 
@@ -119,11 +128,7 @@ export default function Contact() {
                 />
               </div>
 
-              <FormField
-                label="Your Name"
-                name="name"
-                required
-              />
+              <FormField label="Your Name" name="name" required />
 
               <FormField
                 label="Email Address"
@@ -132,11 +137,7 @@ export default function Contact() {
                 required
               />
 
-              <FormField
-                label="Subject"
-                name="subject"
-                required
-              />
+              <FormField label="Subject" name="subject" required />
 
               <div className="form-field">
                 <label htmlFor="message">Message *</label>
