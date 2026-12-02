@@ -1,0 +1,19 @@
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.navbar-logo {
+  width: 180px;
+  height: 65px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+@media (max-width: 768px) {
+  .navbar-logo {
+    width: 145px;
+    height: 55px;
+  }
+}
