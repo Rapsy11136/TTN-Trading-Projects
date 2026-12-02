@@ -1,0 +1,3 @@
+.capability-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.capability-card{padding:27px;border:1px solid #e3eaf0;border-radius:14px;background:#fff}.capability-card span{font-size:1.8rem;font-weight:800;color:#168bc5}.capability-card h2{font-size:1.08rem;color:#102a43;margin-top:14px}
+.project-approach{margin-top:34px;background:#f3f6fa;padding:32px;border-radius:16px}.project-approach h2{color:#102a43;font-size:1.35rem}.project-approach p{color:#617184;line-height:1.8;margin-top:12px}
+@media(max-width:800px){.capability-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.capability-grid{grid-template-columns:1fr}}

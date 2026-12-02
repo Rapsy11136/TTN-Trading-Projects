@@ -1,0 +1,2 @@
+.industries-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.industry-card{background:#f3f6fa;border-radius:16px;padding:32px}.industry-card svg{width:40px;height:40px;color:#168bc5}.industry-card h2{font-size:1.2rem;color:#102a43;margin:18px 0 10px}.industry-card p{color:#617184;line-height:1.7}
+@media(max-width:850px){.industries-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:580px){.industries-grid{grid-template-columns:1fr}}

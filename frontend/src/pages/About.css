@@ -1,0 +1,6 @@
+.about-intro{display:grid;grid-template-columns:1.05fr .95fr;gap:65px;align-items:start}
+.about-purpose{background:#f3f6fa;border-radius:18px;padding:35px}
+.about-purpose svg{color:#168bc5;width:36px;height:36px}.about-purpose h2{font-size:1.5rem;color:#102a43;margin:13px 0}
+.about-purpose p{color:#5d6c7d;line-height:1.8}.about-purpose hr{border:0;border-top:1px solid #dce4eb;margin:27px 0}
+.values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.value-card{background:white;border:1px solid #e7edf2;border-radius:14px;padding:25px}.value-card svg{color:#168bc5}.value-card h3{color:#102a43;margin:14px 0 8px}.value-card p{color:#647386;line-height:1.7;font-size:.94rem}
+@media(max-width:800px){.about-intro{grid-template-columns:1fr;gap:35px}.values-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.values-grid{grid-template-columns:1fr}}

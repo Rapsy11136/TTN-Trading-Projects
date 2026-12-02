@@ -1,0 +1,5 @@
+.services-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.service-detail{border:1px solid #e4eaf0;border-radius:16px;padding:30px;background:#fff;transition:.2s}.service-detail:hover{box-shadow:0 14px 35px #102a4312;transform:translateY(-3px)}
+.service-detail>svg{width:39px;height:39px;color:#168bc5}.service-detail h2{font-size:1.25rem;color:#102a43;margin:18px 0 9px}.service-detail>p{color:#617184;line-height:1.7}
+.service-detail ul{list-style:none;padding:0;margin:22px 0}.service-detail li{display:flex;gap:10px;align-items:flex-start;margin:12px 0;color:#526477;font-size:.94rem}.service-detail li svg{width:17px;height:17px;color:#168bc5;flex-shrink:0;margin-top:2px}
+@media(max-width:900px){.services-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.services-grid{grid-template-columns:1fr}}
